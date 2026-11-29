@@ -65,7 +65,7 @@ export default function Home() {
 
   return (
     <div className="studio-shell min-h-screen text-slate-100">
-      <main className="mx-auto max-w-[1680px] px-4 pb-12 pt-8 sm:px-6 lg:px-10 lg:pt-12">
+      <main className="mx-auto max-w-[1680px] px-4 pb-12 pt-20 sm:px-6 sm:pt-24 lg:px-10">
         <header className="studio-hero mb-8 overflow-hidden rounded-[2rem] border p-6 sm:p-9 lg:p-12">
           <div className="relative z-10 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
             <div className="max-w-3xl">
