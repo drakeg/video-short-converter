@@ -931,7 +931,7 @@ Acceptance criteria:
 
 
 ## Sprint 87 - Keyboard-accessible studio help dialog
-Status: **In progress**
+Status: **Complete** (PR #235 merged; branch and post-merge CI passed)
 Goal:
 - Let keyboard and assistive-technology users access and dismiss the studio instructions without losing their place in the editor.
 
@@ -940,3 +940,16 @@ Acceptance criteria:
 - Escape and backdrop click dismiss the dialog; focus returns to the original trigger.
 - Preserve existing content, visual identity, privacy defaults, and editing workflows.
 - Add regression coverage for focus management and dismissal; CI validates changes, while real-browser accessibility QA remains a separate pending task.
+
+
+## Sprint 88 - Studio mobile header and transport layout
+Status: **In progress**
+Goal:
+- Prevent the floating account/theme controls from visually colliding with the Studio hero, and make video transport controls usable on narrow screens.
+
+Acceptance criteria:
+- Reserve responsive top clearance for the site-wide fixed account/theme buttons without moving those controls on other routes.
+- Reflow five primary transport buttons across three columns below the small breakpoint and five columns on wider screens, preserving every action/label.
+- Provide at least 44px minimum touch height on primary transport buttons and add markup regression coverage.
+- CI TypeScript/lint/Jest/build required; real-device viewport/keyboard verification remains outstanding.
+- Preserve the approved dark studio identity, browser-local editing and dormant AWS.
