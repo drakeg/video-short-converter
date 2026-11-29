@@ -34,3 +34,6 @@ CI typecheck, lint, unit tests and production build must pass. Real browser visu
 
 ## Studio instructions keyboard behavior (Sprint 87)
 The help dialog moves focus to its Close control, contains Tab/Shift+Tab navigation, closes on Escape or backdrop activation, and restores focus to the previous control. Automated coverage is required; actual browser and screen-reader verification remain pending.
+
+## Narrow-screen studio layout (Sprint 88)
+Reserve space above the Studio hero for the existing global account and appearance controls. Display video transport actions in three columns at narrow widths and five at the small-screen breakpoint; give each at least 44px target height. The studio palette and layout grammar remain unchanged. Responsive device testing remains unverified until executed.
