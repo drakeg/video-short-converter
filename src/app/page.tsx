@@ -25,7 +25,9 @@ export default function Home() {
     const dialog = modalRef.current;
     if (!dialog) return;
     // Restore focus to the control that opened the dialog when it closes.
-    const priorFocus = document.activeElement instanceof HTMLElement ? document.activeElement : helpTriggerRef.current;
+    const priorFocus = document.activeElement instanceof HTMLElement && document.activeElement !== document.body
+      ? document.activeElement
+      : helpTriggerRef.current;
     const closeButton = dialog.querySelector<HTMLButtonElement>('[aria-label="Close instructions"]');
     closeButton?.focus();
 
