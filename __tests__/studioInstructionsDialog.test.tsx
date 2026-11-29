@@ -13,6 +13,13 @@ jest.mock('@/components/RequireAuth', () => ({
 }));
 
 describe('studio instructions keyboard access', () => {
+  it('reserves vertical clearance for the fixed account and theme controls', () => {
+    const { container } = render(<Home />);
+    const main = container.querySelector('.studio-shell main');
+    expect(main).toHaveClass('pt-20', 'sm:pt-24');
+    expect(screen.getByRole('heading', { name: /make every moment count/i })).toBeInTheDocument();
+  });
+
   it('focuses its close button and restores focus after Escape', async () => {
     render(<Home />);
     const trigger = screen.getByRole('button', { name: /how it works/i });
