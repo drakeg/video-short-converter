@@ -32,6 +32,19 @@ describe('VideoEditor', () => {
     expect(screen.getByText('Choose video')).toBeInTheDocument();
   });
 
+  it('keeps all five transport actions with a narrow-screen reflow layout', () => {
+    const file = new File(['video'], 'clip.mp4', { type: 'video/mp4' });
+    const { container } = render(<VideoEditorContent />);
+    const input = container.querySelector('input[type="file"]') as HTMLInputElement;
+    fireEvent.change(input, { target: { files: [file] } });
+    const transport = screen.getByTestId('primary-transport-controls');
+    expect(transport).toHaveClass('grid-cols-3', 'sm:grid-cols-5');
+    expect(within(transport).getAllByRole('button')).toHaveLength(5);
+    for (const button of within(transport).getAllByRole('button')) {
+      expect(button).toHaveClass('min-h-11');
+    }
+  });
+
   it('handles file upload', async () => {
     const file = new File(['test'], 'test.mp4', { type: 'video/mp4' });
     const { container } = render(<VideoEditorContent />);
