@@ -37,3 +37,6 @@ The help dialog moves focus to its Close control, contains Tab/Shift+Tab navigat
 
 ## Narrow-screen studio layout (Sprint 88)
 Reserve space above the Studio hero for the existing global account and appearance controls. Display video transport actions in three columns at narrow widths and five at the small-screen breakpoint; give each at least 44px target height. The studio palette and layout grammar remain unchanged. Responsive device testing remains unverified until executed.
+
+## Timeline interaction style (Sprint 89)
+The source timeline uses lime for the playhead and cyan for the selected trim range, consistent with the approved Studio identity. The Playhead, Trim start, and Trim end sliders expose human-readable minutes/seconds as accessible value text while retaining their numeric seconds and keyboard controls. Real browser screen-reader and viewport checks remain outstanding.
