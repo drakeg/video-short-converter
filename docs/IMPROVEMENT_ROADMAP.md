@@ -943,7 +943,7 @@ Acceptance criteria:
 
 
 ## Sprint 88 - Studio mobile header and transport layout
-Status: **In progress**
+Status: **Complete** (PR #236; branch and post-merge CI passed)
 Goal:
 - Prevent the floating account/theme controls from visually colliding with the Studio hero, and make video transport controls usable on narrow screens.
 
@@ -953,3 +953,15 @@ Acceptance criteria:
 - Provide at least 44px minimum touch height on primary transport buttons and add markup regression coverage.
 - CI TypeScript/lint/Jest/build required; real-device viewport/keyboard verification remains outstanding.
 - Preserve the approved dark studio identity, browser-local editing and dormant AWS.
+
+
+## Sprint 89 - Studio timeline readability and keyboard cues
+Status: **In progress**
+Goal:
+- Make the key trim/seek timeline affordances visually consistent and easier to understand with assistive technology.
+
+Acceptance criteria:
+- Use the approved Studio cyan selection and lime playhead colors instead of legacy blue indicators.
+- Give the three range sliders readable MM:SS.s aria-value text while preserving numeric range values and callbacks.
+- Preserve the existing trim constraints and add focused regression tests for slider values and interactions.
+- Maintain browser-local video workflows and dormant AWS; verify CI before merging.
