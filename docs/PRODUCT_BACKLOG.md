@@ -26,4 +26,5 @@ The backlog is intentionally concise. When an item is selected, its pull request
 - **Merged (PR #234):** Distinctive Video Shorts Studio visual refresh — production-desk hero, cohesive editing surfaces, accessible upload state and component styling (see `docs/BRAND.md`). Keep existing editor behavior and auth flows unchanged; require CI and real-browser visual QA before release.
 
 - **Done (Sprint 87, PR #235):** Keyboard-accessible studio help dialog; CI passed. Real-browser accessibility review remains pending.
-- **In progress (Sprint 88):** Mobile Studio hero clearance and responsive five-action transport controls; real viewport and touch testing remains pending.
+- **Done (Sprint 88, PR #236):** Mobile Studio hero clearance and responsive five-action transport controls; CI passed. Real viewport and touch testing remains pending.
+- **In progress (Sprint 89):** Timeline Studio-color alignment and screen-reader-readable time values for seek and trim sliders.

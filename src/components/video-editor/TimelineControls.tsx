@@ -38,14 +38,14 @@ export default function TimelineControls({
         <span className="font-mono">{formatTime(currentTime)} / {formatTime(duration)}</span>
       </div>
 
-      <div className="relative h-3 overflow-hidden rounded-full bg-gray-300">
+      <div className="relative h-3 overflow-hidden rounded-full bg-slate-700" aria-hidden="true">
         <div
-          className="absolute inset-y-0 bg-blue-500/40"
+          className="absolute inset-y-0 bg-cyan-300/45"
           style={{ left: `${startPercent}%`, right: `${Math.max(0, 100 - endPercent)}%` }}
           aria-hidden="true"
         />
         <div
-          className="absolute inset-y-0 w-0.5 bg-blue-700"
+          className="absolute inset-y-0 w-0.5 bg-lime-300"
           style={{ left: `${Math.min(100, (currentTime / safeDuration) * 100)}%` }}
           aria-hidden="true"
         />
@@ -55,6 +55,7 @@ export default function TimelineControls({
         Playhead
         <input
           aria-label="Playhead"
+          aria-valuetext={formatTime(currentTime)}
           type="range"
           min={0}
           max={safeDuration}
@@ -70,6 +71,7 @@ export default function TimelineControls({
           In point: {formatTime(start)}
           <input
             aria-label="Trim start"
+            aria-valuetext={formatTime(start)}
             type="range"
             min={0}
             max={safeDuration}
@@ -84,6 +86,7 @@ export default function TimelineControls({
           Out point: {formatTime(end)}
           <input
             aria-label="Trim end"
+            aria-valuetext={formatTime(end)}
             type="range"
             min={0}
             max={safeDuration}
