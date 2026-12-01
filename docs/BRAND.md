@@ -40,3 +40,6 @@ Reserve space above the Studio hero for the existing global account and appearan
 
 ## Timeline interaction style (Sprint 89)
 The source timeline uses lime for the playhead and cyan for the selected trim range, consistent with the approved Studio identity. The Playhead, Trim start, and Trim end sliders expose human-readable minutes/seconds as accessible value text while retaining their numeric seconds and keyboard controls. Real browser screen-reader and viewport checks remain outstanding.
+
+## Upload drag feedback (Sprint 90)
+Keep the existing lime/cyan active-drop styling steady when a dragged recording passes over nested text and icon elements. The entire upload zone is the interactive target; clear active feedback when leaving it or dropping a file. Browser-local file selection is unchanged; real-browser drag-and-drop validation remains pending.
