@@ -968,7 +968,7 @@ Acceptance criteria:
 
 
 ## Sprint 90 - Stable nested drag-and-drop uploader states
-Status: **In progress**
+Status: **Complete** (PR #240 merged; branch CI passed; post-merge CI was running at review)
 Goal:
 - Prevent the Studio upload highlight from flickering when dragging a local recording across child text and icons.
 
@@ -977,3 +977,15 @@ Acceptance criteria:
 - Reset drag state on file drop, and preserve existing picker and file-selection callbacks.
 - Add regression tests covering nested events, file selection, and empty drops.
 - Keep source videos local, existing studio visual direction, dormant AWS and no additional dependencies.
+
+
+## Sprint 91 - Minute-boundary timestamp correctness
+Status: **In progress**
+Goal:
+- Prevent the timeline and editor time indicators from showing invalid rounded seconds such as 00:60.0.
+
+Acceptance criteria:
+- Round complete time values to tenths before separating minutes and seconds.
+- Reuse the shared editor time formatter in the timeline so accessible slider values and visible labels agree.
+- Add unit and component coverage for rollover boundaries, normal values, and invalid input.
+- Preserve browser-local editing, UI identity, and dormant AWS deployment.

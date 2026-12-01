@@ -1,5 +1,7 @@
 'use client';
 
+import { formatEditorTime } from './editorPresentation';
+
 interface TimelineControlsProps {
   duration: number;
   currentTime: number;
@@ -10,11 +12,7 @@ interface TimelineControlsProps {
   onEndChange: (time: number) => void;
 }
 
-const formatTime = (seconds: number): string => {
-  const mins = Math.floor(seconds / 60);
-  const secs = (seconds % 60).toFixed(1);
-  return `${mins.toString().padStart(2, '0')}:${secs.padStart(4, '0')}`;
-};
+
 
 export default function TimelineControls({
   duration,
@@ -35,7 +33,7 @@ export default function TimelineControls({
     <div className="space-y-3 rounded-lg border border-gray-200 bg-gray-50 p-4">
       <div className="flex items-center justify-between text-sm text-gray-600">
         <span>Timeline</span>
-        <span className="font-mono">{formatTime(currentTime)} / {formatTime(duration)}</span>
+        <span className="font-mono">{formatEditorTime(currentTime)} / {formatEditorTime(duration)}</span>
       </div>
 
       <div className="relative h-3 overflow-hidden rounded-full bg-slate-700" aria-hidden="true">
@@ -55,7 +53,7 @@ export default function TimelineControls({
         Playhead
         <input
           aria-label="Playhead"
-          aria-valuetext={formatTime(currentTime)}
+          aria-valuetext={formatEditorTime(currentTime)}
           type="range"
           min={0}
           max={safeDuration}
@@ -68,10 +66,10 @@ export default function TimelineControls({
 
       <div className="grid gap-3 md:grid-cols-2">
         <label className="text-xs font-medium text-gray-600">
-          In point: {formatTime(start)}
+          In point: {formatEditorTime(start)}
           <input
             aria-label="Trim start"
-            aria-valuetext={formatTime(start)}
+            aria-valuetext={formatEditorTime(start)}
             type="range"
             min={0}
             max={safeDuration}
@@ -83,10 +81,10 @@ export default function TimelineControls({
         </label>
 
         <label className="text-xs font-medium text-gray-600">
-          Out point: {formatTime(end)}
+          Out point: {formatEditorTime(end)}
           <input
             aria-label="Trim end"
-            aria-valuetext={formatTime(end)}
+            aria-valuetext={formatEditorTime(end)}
             type="range"
             min={0}
             max={safeDuration}
