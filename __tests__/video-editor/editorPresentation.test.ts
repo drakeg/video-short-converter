@@ -10,6 +10,11 @@ describe('editor presentation helpers', () => {
     expect(formatEditorTime(0)).toBe('00:00.0');
     expect(formatEditorTime(65.4)).toBe('01:05.4');
     expect(formatEditorTime(600.05)).toBe('10:00.0');
+    expect(formatEditorTime(59.96)).toBe('01:00.0');
+    expect(formatEditorTime(3599.96)).toBe('60:00.0');
+    expect(formatEditorTime(59.94)).toBe('00:59.9');
+    expect(formatEditorTime(-5)).toBe('00:00.0');
+    expect(formatEditorTime(Number.NaN)).toBe('00:00.0');
   });
 
   it('normalizes fractional and percentage processing progress into preview range', () => {
