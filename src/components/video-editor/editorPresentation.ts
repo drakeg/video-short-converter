@@ -1,5 +1,10 @@
 export function formatEditorTime(seconds: number): string {
-  return `${Math.floor(seconds / 60).toString().padStart(2, '0')}:${(seconds % 60).toFixed(1).padStart(4, '0')}`;
+  // Round the whole timestamp before splitting it into minutes and seconds.
+  // Rounding only the remainder can incorrectly display "00:60.0".
+  const rounded = Number((Number.isFinite(seconds) ? Math.max(0, seconds) : 0).toFixed(1));
+  const mins = Math.floor(rounded / 60);
+  const remainder = rounded - mins * 60;
+  return `${mins.toString().padStart(2, '0')}:${remainder.toFixed(1).padStart(4, '0')}`;
 }
 
 export function normalizeProcessingProgress(progress: number): number {
