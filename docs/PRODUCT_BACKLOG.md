@@ -28,4 +28,5 @@ The backlog is intentionally concise. When an item is selected, its pull request
 - **Done (Sprint 87, PR #235):** Keyboard-accessible studio help dialog; CI passed. Real-browser accessibility review remains pending.
 - **Done (Sprint 88, PR #236):** Mobile Studio hero clearance and responsive five-action transport controls; CI passed. Real viewport and touch testing remains pending.
 - **Done (Sprint 89, PR #237):** Timeline Studio-color alignment and screen-reader-readable time values for seek and trim sliders; CI passed.
-- **In progress (Sprint 90):** Stable visual drag-and-drop feedback as recording is dragged across nested upload-area elements.
+- **Done (Sprint 90, PR #240):** Stable uploader drag feedback; PR branch CI passed.
+- **In progress (Sprint 91):** Correct minute-boundary timestamp rounding consistently in editor and timeline displays.
