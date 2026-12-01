@@ -980,7 +980,7 @@ Acceptance criteria:
 
 
 ## Sprint 91 - Minute-boundary timestamp correctness
-Status: **In progress**
+Status: **Complete** (PR #241 merged; branch CI passed; post-merge CI pending at review)
 Goal:
 - Prevent the timeline and editor time indicators from showing invalid rounded seconds such as 00:60.0.
 
@@ -989,3 +989,15 @@ Acceptance criteria:
 - Reuse the shared editor time formatter in the timeline so accessible slider values and visible labels agree.
 - Add unit and component coverage for rollover boundaries, normal values, and invalid input.
 - Preserve browser-local editing, UI identity, and dormant AWS deployment.
+
+
+## Sprint 92 - Isolate global video shortcuts from focused controls
+Status: **In progress**
+Goal:
+- Preserve native keyboard operation of focused buttons, links and other interactive controls in the Studio.
+
+Acceptance criteria:
+- Keep Space, arrows and I/O shortcuts active when focus is on noninteractive editor areas with a video loaded.
+- Do not intercept keys from buttons, links, summary and option controls in addition to existing input/select/textarea/contenteditable exclusions.
+- Add case-insensitive unit coverage across shortcuts and interactive elements.
+- Keep video processing, responsive Studio design and dormant AWS policy unchanged; verify GitHub CI before merging.

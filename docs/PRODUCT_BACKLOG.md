@@ -29,4 +29,5 @@ The backlog is intentionally concise. When an item is selected, its pull request
 - **Done (Sprint 88, PR #236):** Mobile Studio hero clearance and responsive five-action transport controls; CI passed. Real viewport and touch testing remains pending.
 - **Done (Sprint 89, PR #237):** Timeline Studio-color alignment and screen-reader-readable time values for seek and trim sliders; CI passed.
 - **Done (Sprint 90, PR #240):** Stable uploader drag feedback; PR branch CI passed.
-- **In progress (Sprint 91):** Correct minute-boundary timestamp rounding consistently in editor and timeline displays.
+- **Done (Sprint 91, PR #241):** Correct minute-boundary timestamp rollover across editor and timeline; branch CI passed.
+- **In progress (Sprint 92):** Prevent global video keyboard shortcuts from overriding focused controls and links.
