@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, type DragEvent } from 'react';
+import { useRef, useState, type DragEvent } from 'react';
 import { ArrowUpTrayIcon, FilmIcon } from '@heroicons/react/24/outline';
 
 interface VideoUploaderProps {
@@ -9,9 +9,25 @@ interface VideoUploaderProps {
 
 export default function VideoUploader({ onFileSelected }: VideoUploaderProps) {
   const [isDragging, setIsDragging] = useState(false);
+  const dragDepth = useRef(0);
+
+  // Drag events fire as the pointer crosses nested text/icon elements.
+  // Track the full enter/leave balance to avoid flickering the drop highlight.
+  const handleDragEnter = (event: DragEvent<HTMLLabelElement>) => {
+    event.preventDefault();
+    dragDepth.current += 1;
+    setIsDragging(true);
+  };
+
+  const handleDragLeave = (event: DragEvent<HTMLLabelElement>) => {
+    event.preventDefault();
+    dragDepth.current = Math.max(0, dragDepth.current - 1);
+    if (dragDepth.current === 0) setIsDragging(false);
+  };
 
   const handleDrop = (event: DragEvent<HTMLLabelElement>) => {
     event.preventDefault();
+    dragDepth.current = 0;
     setIsDragging(false);
     const file = event.dataTransfer.files?.[0];
     if (file) onFileSelected(file);
@@ -20,9 +36,9 @@ export default function VideoUploader({ onFileSelected }: VideoUploaderProps) {
   return (
     <label
       className={`studio-upload group block cursor-pointer rounded-3xl border-2 border-dashed px-5 py-12 text-center transition-all sm:px-12 sm:py-16 ${isDragging ? 'studio-upload-active' : ''}`}
-      onDragEnter={(event) => { event.preventDefault(); setIsDragging(true); }}
+      onDragEnter={handleDragEnter}
       onDragOver={(event) => { event.preventDefault(); setIsDragging(true); }}
-      onDragLeave={(event) => { event.preventDefault(); setIsDragging(false); }}
+      onDragLeave={handleDragLeave}
       onDrop={handleDrop}
     >
       <input
