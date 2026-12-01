@@ -956,7 +956,7 @@ Acceptance criteria:
 
 
 ## Sprint 89 - Studio timeline readability and keyboard cues
-Status: **In progress**
+Status: **Complete** (PR #237 merged; branch and post-merge CI passed)
 Goal:
 - Make the key trim/seek timeline affordances visually consistent and easier to understand with assistive technology.
 
@@ -965,3 +965,15 @@ Acceptance criteria:
 - Give the three range sliders readable MM:SS.s aria-value text while preserving numeric range values and callbacks.
 - Preserve the existing trim constraints and add focused regression tests for slider values and interactions.
 - Maintain browser-local video workflows and dormant AWS; verify CI before merging.
+
+
+## Sprint 90 - Stable nested drag-and-drop uploader states
+Status: **In progress**
+Goal:
+- Prevent the Studio upload highlight from flickering when dragging a local recording across child text and icons.
+
+Acceptance criteria:
+- Track nested drag enter/leave balance and only remove the visual active state after the pointer exits the whole drop zone.
+- Reset drag state on file drop, and preserve existing picker and file-selection callbacks.
+- Add regression tests covering nested events, file selection, and empty drops.
+- Keep source videos local, existing studio visual direction, dormant AWS and no additional dependencies.
