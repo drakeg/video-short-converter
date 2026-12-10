@@ -20,7 +20,9 @@ export function resolveEditorKeyboardAction(
   context: EditorKeyboardContext,
 ): EditorKeyboardAction | null {
   if (!context.videoLoaded || context.previewVisible || context.targetIsContentEditable) return null;
-  if (['INPUT', 'SELECT', 'TEXTAREA'].includes(context.targetTagName?.toUpperCase() ?? '')) return null;
+  // Do not override native keyboard activation of buttons and links (including help dialogs),
+  // or the Arrow/Space behavior of any other interactive control.
+  if (['INPUT', 'SELECT', 'TEXTAREA', 'BUTTON', 'A', 'SUMMARY', 'OPTION'].includes(context.targetTagName?.toUpperCase() ?? '')) return null;
 
   // Never steal browser/OS shortcuts (Ctrl/Command+O, Alt+Arrow, etc.)
   // or act on a key already handled by another part of the page.

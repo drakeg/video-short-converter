@@ -43,3 +43,6 @@ The source timeline uses lime for the playhead and cyan for the selected trim ra
 
 ## Upload drag feedback (Sprint 90)
 Keep the existing lime/cyan active-drop styling steady when a dragged recording passes over nested text and icon elements. The entire upload zone is the interactive target; clear active feedback when leaving it or dropping a file. Browser-local file selection is unchanged; real-browser drag-and-drop validation remains pending.
+
+## Keyboard shortcut isolation (Sprint 92)
+Global video shortcuts remain available while focus is on noninteractive editor surfaces, but they must not override native button, link, disclosure, form or other interactive controls. Test case-insensitive element names and keyboard events before merging. Real keyboard navigation and screen-reader QA remain pending.

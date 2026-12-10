@@ -29,6 +29,21 @@ describe('resolveEditorKeyboardAction', () => {
     expect(resolveEditorKeyboardAction({ code: 'Space', key: ' ' }, { ...context, targetTagName })).toBeNull();
   });
 
+  it.each(['BUTTON', 'button', 'A', 'a', 'SUMMARY', 'OPTION'])(
+    'preserves keyboard interactions on focused %s controls',
+    (targetTagName) => {
+      for (const event of [
+        { code: 'Space', key: ' ' },
+        { code: '', key: 'ArrowLeft' },
+        { code: '', key: 'ArrowRight' },
+        { code: '', key: 'i' },
+        { code: '', key: 'o' },
+      ]) {
+        expect(resolveEditorKeyboardAction(event, { ...context, targetTagName })).toBeNull();
+      }
+    },
+  );
+
   it('ignores contenteditable targets and unrelated keys', () => {
     expect(resolveEditorKeyboardAction({ code: '', key: 'i' }, { ...context, targetIsContentEditable: true })).toBeNull();
     expect(resolveEditorKeyboardAction({ code: '', key: 'x' }, context)).toBeNull();
